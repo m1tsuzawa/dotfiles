@@ -1,0 +1,109 @@
+{
+    "layer": "top",
+    "position": "top",
+    "margin-top": 8,
+    "margin-left": 14,
+    "margin-right": 14,
+    "spacing": 8,
+    "modules-left": [
+        "group/distro-clock",
+        "cpu",
+        "memory",
+        "niri/workspaces"
+    ],
+    "modules-center": [
+        "niri/window"
+    ],
+    "modules-right": [
+        "group/brightness",
+        "pulseaudio",
+        "network",
+        "battery",
+        "custom/power"
+    ],
+    "clock": {
+        "format": "  Welcome, bonito!  |  {:%H:%M  %a %d/%m/%y}",
+        "tooltip-format": "<tt>{calendar}</tt>"
+    },
+    "cpu": {
+        "format": "\uf4bc  {usage}%",
+        "interval": 2
+    },
+    "memory": {
+        "format": "\uefc5  {used:0.1f} GiB",
+        "interval": 3
+    },
+    "niri/workspaces": {
+        "format": "{icon}",
+        "format-icons": {
+            "active": "\uf192",
+            "default": "\uf444"
+        }
+    },
+    "niri/window": {
+        "format": "{}",
+        "max-length": 30,
+        "separate-outputs": true
+    },
+    "pulseaudio": {
+        "format": "\uf028  {volume}%",
+        "format-muted": "\ueee8  Muted",
+        "on-click": "pavucontrol"
+    },
+    "network": {
+        "format-wifi": "\uf1eb  {signalStrength}%",
+        "format-ethernet": "\uef09  Wired",
+        "format-disconnected": "\udb81\uddaa  Off"
+    },
+    "battery": {
+        "format": "{icon}  {capacity}%",
+        "format-icons": [
+            "\uf244",
+            "\uf243",
+            "\uf242",
+            "\uf241",
+            "\uf240"
+        ]
+    },
+    "custom/power": {
+        "format": "\u23fb",
+        "on-click": "niri msg action quit",
+        "tooltip": false
+    },
+    "image#distro": {
+        "path": "/usr/share/icons/hicolor/256x256/apps/ultramarine.png",
+        "size": 17,
+        "on-click": "fuzzel",
+        "tooltip": false
+    },
+    "group/distro-clock": {
+        "orientation": "horizontal",
+        "modules": [
+            "image#distro",
+            "clock"
+        ]
+    },
+    "group/brightness": {
+        "orientation": "horizontal",
+        "modules": [
+            "backlight",
+            "backlight/slider"
+        ]
+    },
+    "backlight": {
+        "format": "{icon} {percent}%",
+        "format-icons": [
+            "\udb80\udcde",
+            "\udb80\udcdf",
+            "\udb80\udce0"
+        ],
+        "on-scroll-up": "brightnessctl set +5%",
+        "on-scroll-down": "brightnessctl set 5%-",
+        "tooltip": false
+    },
+    "backlight/slider": {
+        "min": 5,
+        "max": 100,
+        "orientation": "horizontal"
+    }
+}

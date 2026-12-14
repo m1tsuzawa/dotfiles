@@ -1,0 +1,5 @@
+
+/* Selaraskan warna dasar dengan terminal kitty */
+:root, .Root__top-container, .Root__main-view, .Root__nav-bar, .Root__now-playing-bar {
+    background-color: rgba(30, 33, 40, 0.82) !important;
+}

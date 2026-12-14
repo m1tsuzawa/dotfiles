@@ -1,0 +1,150 @@
+// Input & Touchpad (nyaman buat laptop)
+input {
+    keyboard {
+        xkb {
+            layout "us"
+        }
+    }
+    touchpad {
+        tap
+        natural-scroll
+    }
+    focus-follows-mouse max-scroll-amount="0%"
+}
+
+// Output layar laptop 144Hz
+output "eDP-1" {
+    mode "1920x1080@144.000"
+    scale 1.0
+}
+
+// Hilangkan bar putih bawaan aplikasi
+prefer-no-csd
+
+// Layout & tampilan border abu-abu membulat ala referensi
+layout {
+    gaps 14
+    center-focused-column "never"
+
+    preset-column-widths {
+        proportion 0.5
+        proportion 0.65
+        proportion 1.0
+    }
+
+    default-column-width { proportion 0.55; }
+
+    focus-ring {
+        width 2
+        active-color "#8b9bb4"
+        inactive-color "#3b4252"
+    }
+
+    border {
+        off
+    }
+}
+
+// Startup komponen desktop
+spawn-at-startup "waybar"
+spawn-at-startup "mako"
+spawn-at-startup "xwayland-satellite"
+spawn-at-startup "swaybg" "-i" "/home/bonito/Pictures/Screenshots/wallhaven-7jmq8v_2560x1440.png" "-m" "fill"
+
+// Screenshot directory
+screenshot-path "~/Pictures/Screenshots/Screenshot from %Y-%m-%d %H-%M-%S.png"
+
+// Rounded corners pada semua window
+window-rule {
+    geometry-corner-radius 10
+    clip-to-geometry true
+}
+
+// Keybindings (dibikin familiar buat pengguna i3wm)
+binds {
+    Mod+Shift+Slash { show-hotkey-overlay; }
+
+    // Terminal & Launcher (ala i3wm: Mod+Return / Mod+T & Mod+D)
+    Mod+Return { spawn "kitty"; }
+    Mod+T { spawn "kitty"; }
+    Mod+D { spawn "fuzzel"; }
+    Super+Alt+L { spawn "swaylock"; }
+
+    // Tutup window (Mod+Q atau Mod+Shift+Q ala i3wm)
+    Mod+Q { close-window; }
+    Mod+Shift+Q { close-window; }
+
+    // Navigasi kolom & window (panah maupun HJKL ala vim/i3)
+    Mod+Left  { focus-column-left; }
+    Mod+Down  { focus-window-down; }
+    Mod+Up    { focus-window-up; }
+    Mod+Right { focus-column-right; }
+    Mod+H     { focus-column-left; }
+    Mod+J     { focus-window-down; }
+    Mod+K     { focus-window-up; }
+    Mod+L     { focus-column-right; }
+
+    // Geser posisi window/kolom
+    Mod+Shift+Left  { move-column-left; }
+    Mod+Shift+Down  { move-window-down; }
+    Mod+Shift+Up    { move-window-up; }
+    Mod+Shift+Right { move-column-right; }
+    Mod+Shift+H     { move-column-left; }
+    Mod+Shift+J     { move-window-down; }
+    Mod+Shift+K     { move-window-up; }
+    Mod+Shift+L     { move-column-right; }
+
+    // Pindah workspace (angka 1-9 persis i3wm + PageUp/PageDown)
+    Mod+1 { focus-workspace 1; }
+    Mod+2 { focus-workspace 2; }
+    Mod+3 { focus-workspace 3; }
+    Mod+4 { focus-workspace 4; }
+    Mod+5 { focus-workspace 5; }
+    Mod+6 { focus-workspace 6; }
+    Mod+7 { focus-workspace 7; }
+    Mod+8 { focus-workspace 8; }
+    Mod+9 { focus-workspace 9; }
+
+    // Pindahin window ke workspace 1-9 (persis i3wm!)
+    Mod+Shift+1 { move-column-to-workspace 1; }
+    Mod+Shift+2 { move-column-to-workspace 2; }
+    Mod+Shift+3 { move-column-to-workspace 3; }
+    Mod+Shift+4 { move-column-to-workspace 4; }
+    Mod+Shift+5 { move-column-to-workspace 5; }
+    Mod+Shift+6 { move-column-to-workspace 6; }
+    Mod+Shift+7 { move-column-to-workspace 7; }
+    Mod+Shift+8 { move-column-to-workspace 8; }
+    Mod+Shift+9 { move-column-to-workspace 9; }
+
+    // Atur ukuran & mode window
+    Mod+R { switch-preset-column-width; }
+    Mod+F { maximize-column; }
+    Mod+Shift+F { fullscreen-window; }
+    Mod+C { center-column; }
+    Mod+V { toggle-window-floating; }
+
+    // Screenshot
+    Print { screenshot; }
+    Ctrl+Print { screenshot-screen; }
+    Alt+Print { screenshot-window; }
+
+    // Keluar dari sesi Niri
+    Mod+Shift+E { quit; }
+}
+spawn-at-startup "dbus-update-activation-environment" "--systemd" "WAYLAND_DISPLAY" "XDG_CURRENT_DESKTOP=niri"
+
+window-rule {
+    match app-id=r#"(?i)spotify"#
+    opacity 0.78
+    draw-border-with-background false
+}
+
+window-rule {
+    match app-id="kitty"
+    border {
+        on
+        width 1
+        active-color "#7aa2f7"
+        inactive-color "#414868"
+    }
+}

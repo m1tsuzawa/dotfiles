@@ -1,0 +1,92 @@
+* {
+    font-family: "JetBrainsMono Nerd Font", monospace;
+    font-size: 11.5px;
+    font-weight: 600;
+    border: none;
+    border-radius: 0;
+}
+
+window#waybar {
+    background: transparent;
+    color: #d8dee9;
+}
+
+#clock, #cpu, #memory, #workspaces, #window, #pulseaudio, #network, #battery, #custom-power {
+    background-color: #1e2128;
+    color: #d8dee9;
+    padding: 5px 14px;
+    border-radius: 14px;
+    border: 1px solid #3b4252;
+}
+
+#workspaces button {
+    padding: 0 5px;
+    color: #616e88;
+    background: transparent;
+}
+
+#workspaces button.active {
+    color: #eceff4;
+}
+
+#custom-power {
+    color: #bf616a;
+    padding: 5px 13px;
+}
+
+#distro-clock {
+    background-color: #1e2128;
+    border-radius: 14px;
+    border: 1px solid #3b4252;
+    padding: 0 10px;
+}
+
+#image.distro {
+    background: transparent;
+    border: none;
+    padding: 4px 6px 4px 2px;
+}
+
+#clock {
+    background: transparent;
+    border: none;
+    padding: 5px 4px;
+}
+
+#brightness {
+    background-color: #1e2128;
+    border-radius: 14px;
+    border: 1px solid #3b4252;
+    padding: 0 12px;
+}
+
+#backlight {
+    background: transparent;
+    border: none;
+    color: #d8dee9;
+    padding: 5px 8px 5px 0;
+}
+
+#backlight-slider slider {
+    min-height: 12px;
+    min-width: 12px;
+    opacity: 1;
+    background-image: none;
+    background-color: #eceff4;
+    border-radius: 50%;
+    border: none;
+    box-shadow: none;
+}
+
+#backlight-slider trough {
+    min-height: 5px;
+    min-width: 65px;
+    border-radius: 5px;
+    background-color: #3b4252;
+}
+
+#backlight-slider highlight {
+    min-width: 10px;
+    border-radius: 5px;
+    background-color: #81a1c1;
+}
