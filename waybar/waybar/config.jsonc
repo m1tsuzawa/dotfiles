@@ -53,7 +53,8 @@
     "network": {
         "format-wifi": "\uf1eb  {signalStrength}%",
         "format-ethernet": "\uef09  Wired",
-        "format-disconnected": "\udb81\uddaa  Off"
+        "format-disconnected": "\udb81\uddaa  Off",
+        "on-click": "kitty --class nmtui-wifi -e nmtui-connect"
     },
     "battery": {
         "format": "{icon}  {capacity}%",

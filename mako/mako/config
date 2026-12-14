@@ -1,0 +1,24 @@
+# Font & Posisi
+font=JetBrainsMono Nerd Font 10
+anchor=top-right
+margin=12,16,0,0
+padding=12,18
+width=340
+height=120
+
+# Bentuk Kapsul & Warna Selaras Waybar
+background-color=#1e2128ee
+text-color=#cdd6f4
+border-color=#414868
+border-size=1
+border-radius=22
+
+# Behavior
+default-timeout=5000
+ignore-timeout=0
+icons=1
+max-icon-size=48
+
+[urgency=high]
+border-color=#f38ba8
+default-timeout=0

@@ -104,3 +104,4 @@ export PF_ASCII="Linux"
 
 export PATH=$PATH:/home/bonito/.spicetify
 setopt INTERACTIVE_COMMENTS
+unset SSH_ASKPASS GIT_ASKPASS

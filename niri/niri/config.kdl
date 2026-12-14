@@ -148,3 +148,10 @@ window-rule {
         inactive-color "#414868"
     }
 }
+
+window-rule {
+    match app-id="nmtui-wifi"
+    open-floating true
+    default-column-width { fixed 520; }
+    default-window-height { fixed 420; }
+}
